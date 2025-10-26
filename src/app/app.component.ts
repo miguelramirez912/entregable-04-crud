@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Employee } from './models/employee';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,14 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'entregable-04-crud';
+  
+  employeeArray: Employee[] = [
+    {id:1, name: 'Jorge', country: 'México'},
+    {id:2, name: 'Patricia', country: 'Italia'},
+    {id:3, name: 'Pedro', country: 'Brasil'}
+  ]
+
+  selectedEmployee: Employee = new Employee();
+
+  
 }
