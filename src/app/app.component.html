@@ -8,7 +8,7 @@
   <div class="row">
     <div class="col-md-8">
       <ul class="list-group mt-4">
-        <li *ngFor="let employee of employeeArray" class="list-group-item list-group-item-action">
+        <li *ngFor="let employee of employeeArray" class="list-group-item list-group-item-action" (click)="openForEdit(employee)" [class.active]="employee == selectedEmployee">
           <span class="badge bg-primary">
             {{employee.id}}
           </span>
@@ -24,7 +24,7 @@
           <div class="form-group">
             <input type="text" class="form-control mb-3" placeholder="Insert a country" [(ngModel)]="selectedEmployee.country">
           </div>
-          <button class="btn btn-primary">Submit</button>
+          <button class="btn btn-primary" (click)="addOrEdit()">Submit</button>
         </div>
       </div>
     </div>
