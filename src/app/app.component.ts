@@ -21,8 +21,18 @@ export class AppComponent {
   }
 
   addOrEdit(){
-    this.selectedEmployee.id = this.employeeArray.length + 1;
-    this.employeeArray.push(this.selectedEmployee);
+    if (this.selectedEmployee.id == 0) {
+      this.selectedEmployee.id = this.employeeArray.length + 1;
+      this.employeeArray.push(this.selectedEmployee);
+    }
     this.selectedEmployee = new Employee();
   }
+
+  deleteEmployee(){
+    if (confirm('Are you sure you want to delete it?')) {
+      this.employeeArray = this.employeeArray.filter(employee => employee.id != this.selectedEmployee.id)
+      this.selectedEmployee = new Employee();
+    }
+  }
+
 }

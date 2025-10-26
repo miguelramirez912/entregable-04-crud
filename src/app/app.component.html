@@ -1,5 +1,5 @@
 <nav class="navbar navbar-dark bg-primary">
-  <a href="/" class="navbar-brand">
+  <a href="/" class="navbar-brand ms-3">
     Angular Simple CRUD
   </a>
 </nav>
@@ -25,6 +25,7 @@
             <input type="text" class="form-control mb-3" placeholder="Insert a country" [(ngModel)]="selectedEmployee.country">
           </div>
           <button class="btn btn-primary" (click)="addOrEdit()">Submit</button>
+          <button *ngIf="selectedEmployee.id != 0" class="btn btn-danger ms-2" (click)="deleteEmployee()">Delete</button>
         </div>
       </div>
     </div>
